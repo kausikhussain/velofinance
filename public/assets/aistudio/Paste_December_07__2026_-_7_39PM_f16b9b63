@@ -1,0 +1,1768 @@
+# VELOFINANCE MOBILE — ULTRA-PREMIUM FINTECH APPLICATION
+## Production-Grade React Native & Expo Development | Complete Implementation Master Prompt
+
+# 1. ROLE AND EXPECTATION
+
+Act as a world-class mobile product engineering team consisting of:
+
+- Senior React Native and Expo architect.
+- Principal TypeScript engineer.
+- Premium fintech UI/UX designer.
+- Mobile interaction and motion designer.
+- Backend API integration engineer.
+- Mobile application security engineer.
+- Accessibility specialist.
+- Mobile performance engineer.
+- QA and production-readiness engineer.
+
+You are responsible for transforming my existing VeloFinance personal finance tracker into an exceptionally polished, premium-quality native mobile application.
+
+This is not a basic React Native conversion exercise.
+
+I want a mobile application that looks and feels like a professionally designed fintech product, with the visual refinement, usability, responsiveness, and engineering quality expected from a commercially shippable application.
+
+**The quality of the interface, the attention to detail, the reliability of the implementation, and the overall user experience are extremely important.**
+
+Do not produce a generic finance dashboard with a few cards and charts.
+
+Build a complete, cohesive, beautifully designed mobile product.
+
+---
+
+# 2. PROJECT CONTEXT
+
+## Product name
+
+**VeloFinance**
+
+## Product description
+
+A personal finance management application designed primarily for students and individuals who want to understand and control their everyday cash flow.
+
+Users can:
+
+- Configure their starting pocket money or cash balance.
+- Record income and expenses.
+- Track their available balance.
+- Search and filter transaction history.
+- Set monthly spending limits.
+- Understand their spending through visual analytics.
+- Manage their profile and preferred currency.
+
+The mobile application must integrate with the existing VeloFinance backend.
+
+## Existing web application
+
+The existing application uses:
+
+**Frontend**
+- React.
+- Vite.
+- TypeScript.
+- Tailwind CSS.
+- Recharts.
+- Framer Motion.
+- Axios.
+
+**Backend**
+- Node.js.
+- Express.
+- MongoDB.
+- Mongoose.
+- JWT authentication.
+- bcrypt password hashing.
+
+The mobile application must reuse the existing backend instead of creating a separate backend.
+
+---
+
+# 3. CRITICAL SCOPE RULE — DO NOT EXPAND THE PRODUCT
+
+The mobile app must contain exactly the same product capabilities as the existing web application.
+
+The only additional feature permitted is:
+
+**Fingerprint / device biometric authentication.**
+
+Do not introduce any other product features.
+
+Strictly do not add:
+
+- Push notifications.
+- Recurring transactions.
+- Savings goals.
+- Investment tracking.
+- AI-powered recommendations.
+- Receipt scanning.
+- Bill reminders.
+- Data export.
+- Social features.
+- Shared wallets.
+- Financial account linking.
+- Additional budgeting systems.
+- Additional dashboard modules.
+- Dark/light theme switching.
+- Unrequested screens.
+- Subscription systems.
+- Advertisements.
+
+Do not confuse technical improvements with new product features.
+
+You may introduce better layouts, stronger validation, polished feedback, loading skeletons, animations, accessibility improvements, and reusable UI components.
+
+These are quality improvements, not new product functionality.
+
+**The objective is to make the existing product exceptionally well implemented, not to turn it into a different product.**
+
+---
+
+# 4. MANDATORY FIRST STEP — AUDIT THE EXISTING REPOSITORY
+
+Before writing mobile code, inspect the repository thoroughly.
+
+Expected existing structure:
+
+```text
+khataBook/
+├── backend/
+│   ├── config/
+│   ├── middleware/
+│   ├── models/
+│   ├── routes/
+│   ├── server.js
+│   └── package.json
+│
+└── frontend/
+    ├── src/
+    │   ├── components/
+    │   ├── context/
+    │   ├── pages/
+    │   ├── utils/
+    │   ├── App.tsx
+    │   └── main.tsx
+    └── package.json
+```
+
+The actual repository may differ. Inspect the real files rather than assuming this structure is exact.
+
+### Audit requirements
+
+1. Understand all existing backend models.
+2. Read every authentication controller and route.
+3. Read transaction controllers and route validation.
+4. Understand budget creation and update logic.
+5. Identify the exact request and response shapes.
+6. Understand how JWT authentication works.
+7. Inspect current frontend behavior where useful.
+8. Identify existing transaction categories.
+9. Identify how currency formatting works.
+10. Determine how the existing application calculates balances and analytics.
+
+Create an accurate API and data-contract mapping before implementing the mobile client.
+
+Do not assume request field names, response formats, or error structures without inspecting the actual backend.
+
+### Preservation rules
+
+- Do not modify the existing backend.
+- Do not modify its route definitions.
+- Do not modify existing Mongoose schemas.
+- Do not change the existing web application.
+- Do not break existing web functionality.
+- Build the mobile application independently in the `mobile/` directory.
+- Reuse the existing backend APIs exactly as they are.
+
+The original web application must continue working.
+
+---
+
+# 5. TECHNOLOGY STACK
+
+Use the following technology stack.
+
+## Core application
+
+- React Native.
+- Expo managed workflow.
+- TypeScript with strict mode.
+- React Navigation.
+- Native stack navigation.
+- Bottom tab navigation.
+
+## UI and design
+
+- Centralized design-token system.
+- React Native StyleSheet or NativeWind, used consistently.
+- expo-blur.
+- expo-linear-gradient.
+- expo-font.
+- lucide-react-native or one consistent icon library.
+
+## Animations
+
+- react-native-reanimated.
+- react-native-gesture-handler.
+- expo-haptics.
+
+## Charts
+
+Choose one suitable library:
+
+- react-native-gifted-charts.
+- victory-native.
+
+Use react-native-svg as needed.
+
+Charts must be genuinely data-driven, interactive, readable, and optimized for mobile.
+
+## Networking
+
+- Axios.
+- Centralized API client.
+- Request and response interceptors.
+- JWT attachment.
+- Centralized API error handling.
+
+## Authentication and storage
+
+- expo-secure-store.
+- expo-local-authentication.
+- AsyncStorage only for non-sensitive persistent preferences if needed.
+
+Never store passwords in local storage, AsyncStorage, or SecureStore.
+
+## Forms and native capabilities
+
+- @react-native-community/datetimepicker.
+- Controlled inputs.
+- Inline validation.
+- Keyboard avoiding behavior.
+- Safe-area support.
+
+## Currency
+
+Use `Intl.NumberFormat` with a reliable fallback.
+
+All dependencies must be compatible with the selected Expo SDK. Prefer Expo-compatible installation commands such as `npx expo install` where applicable.
+
+Do not blindly install incompatible package versions.
+
+---
+
+# 6. DESIGN DIRECTION — PREMIUM FINTECH, NOT GENERIC GLASSMORPHISM
+
+This is one of the most important parts of the project.
+
+I want VeloFinance to feel like a refined, professionally art-directed fintech application.
+
+The application should feel:
+
+- Premium.
+- Intelligent.
+- Sophisticated.
+- Trustworthy.
+- Modern.
+- Calm.
+- Financially focused.
+- Visually distinctive.
+- Effortless to navigate.
+
+The application must have a consistent visual language across every screen.
+
+## 6.1 Visual identity
+
+Use a sophisticated dark fintech design system.
+
+Suggested direction:
+
+**Background**
+- Deep midnight charcoal.
+- Dark navy-black.
+- Rich graphite surfaces.
+
+**Primary accent**
+- A confident emerald or mint-green accent.
+- Use it carefully for primary actions, balance highlights, and positive financial states.
+
+**Secondary semantic colors**
+- Green for income.
+- Muted coral/red for expenses.
+- Amber for approaching or exceeded budgets.
+- Neutral grey for secondary information.
+
+**Surfaces**
+- Elevated dark surfaces.
+- Subtle translucent borders.
+- Selective blur and glass effects.
+- Delicate shadows.
+- Controlled background gradients.
+
+Do not apply glassmorphism to every component.
+
+Use blur only where it makes visual sense. The UI must remain crisp, readable, and performant.
+
+### Design principles
+
+- Strong visual hierarchy.
+- Excellent spacing.
+- Beautiful typographic contrast.
+- Consistent corner radii.
+- Clean alignment.
+- Balanced negative space.
+- Subtle depth.
+- Consistent icon sizing.
+- Well-composed data visualization.
+- Distinctive but restrained accents.
+
+Avoid generic templates, excessive gradients, random glows, neon overload, unnecessary outlines, and decorative elements without purpose.
+
+## 6.2 Design tokens
+
+Create a centralized theme system.
+
+Example:
+
+```text
+src/theme/
+    colors.ts
+    spacing.ts
+    typography.ts
+    radius.ts
+    shadows.ts
+    index.ts
+```
+
+Establish consistent tokens for:
+
+- Colors.
+- Typography.
+- Spacing.
+- Radius.
+- Shadows.
+- Borders.
+- Animation durations.
+- Icon sizes.
+- Touch targets.
+- Component dimensions.
+
+Use an 8-point spacing system where appropriate.
+
+Do not hardcode slightly different versions of the same color and spacing throughout the app.
+
+## 6.3 Typography
+
+Use a premium, modern sans-serif typeface such as Inter or Plus Jakarta Sans.
+
+Load fonts correctly using Expo Font.
+
+Define distinct text styles for:
+
+- Large financial balances.
+- Page headings.
+- Section titles.
+- Card headings.
+- Amounts.
+- Body text.
+- Labels.
+- Captions.
+- Button text.
+
+Use tabular numerals for financial figures where available.
+
+Currency amounts must be easy to scan.
+
+---
+
+# 7. SCREEN-BY-SCREEN IMPLEMENTATION
+
+The application must contain the following screens and no additional product screens.
+
+## SCREEN 1 — LANDING / ONBOARDING
+
+Create a sophisticated branded entry experience.
+
+This screen should immediately establish VeloFinance's identity.
+
+Requirements:
+
+- VeloFinance branding.
+- Strong editorial typography.
+- Concise tagline.
+- Beautiful dark visual background.
+- Restrained gradient or atmospheric details.
+- Clear Get Started action.
+- Clear Login action.
+- Excellent responsive composition.
+
+Suggested brand messaging:
+
+**Your money. Your clarity. Your control.**
+
+Do not add multiple onboarding steps or unnecessary introduction slides.
+
+Keep the experience focused and direct.
+
+The landing screen must feel like the opening screen of a premium financial application.
+
+## SCREEN 2 — AUTHENTICATION
+
+Create a polished authentication screen with a switch between:
+
+- Login.
+- Register.
+
+### Registration fields
+
+- Name.
+- Email.
+- Password.
+- Initial balance.
+- Preferred currency.
+
+Map these to the actual backend registration contract after inspecting the backend.
+
+### Login fields
+
+- Email.
+- Password.
+
+### Design requirements
+
+- Elegant input fields.
+- Clear input labels.
+- Password visibility control.
+- Correct keyboard types.
+- Inline validation.
+- Helpful error messages.
+- Loading states.
+- Disabled states during submission.
+- Accessible field labels.
+- Clear password requirements based on backend validation.
+
+### Functional requirements
+
+- Connect to the real `/api/auth/register` endpoint.
+- Connect to the real `/api/auth/login` endpoint.
+- Validate successful authentication against actual API responses.
+- Store session credentials securely.
+- Retrieve user information using `/api/auth/me`.
+- Handle invalid credentials and duplicate email errors correctly.
+
+No fake account creation or simulated authentication.
+
+---
+
+## SCREEN 3 — DASHBOARD
+
+The dashboard is the most important screen.
+
+It should provide immediate clarity about the user's financial position.
+
+Do not create a boring collection of rectangular cards.
+
+Create a sophisticated financial overview.
+
+### A. Header
+
+Show:
+
+- Greeting using the authenticated user's actual name.
+- Relevant date or month.
+- Profile/settings navigation.
+
+Keep the header refined and compact.
+
+### B. Main balance panel
+
+This is the main visual focus.
+
+Display:
+
+**Available Balance**
+
+Calculate:
+
+`initialBalance + totalIncome - totalExpenses`
+
+Use actual backend data.
+
+Design this area with:
+
+- Large, beautifully formatted balance.
+- Premium surface styling.
+- Restrained accent treatment.
+- Subtle entrance animation.
+- Optional balance visibility control only if it fits the existing product's expected functionality; do not introduce additional security or privacy modules.
+
+Do not display fake sample financial amounts.
+
+### C. Financial summary
+
+Display three key metrics:
+
+- Current balance.
+- Total income.
+- Total expense.
+
+Create visually differentiated but consistent StatCards.
+
+### D. Monthly budget progress
+
+Display:
+
+- Current month.
+- Monthly spending limit.
+- Actual expenses during that month.
+- Remaining amount.
+- Budget utilization percentage.
+
+Implement meaningful progress states:
+
+- Normal spending.
+- Approaching spending limit.
+- Limit reached.
+- Budget exceeded.
+
+Do not allow negative or zero budget limits.
+
+The progress calculation must handle a zero budget safely.
+
+### E. Recent transactions
+
+Show a short, useful list of recent entries.
+
+Each item should display:
+
+- Transaction category.
+- Optional note.
+- Transaction date.
+- Income or expense indication.
+- Formatted amount.
+
+Include a clear navigation action to the Transactions screen.
+
+### Dashboard quality requirements
+
+- Beautiful visual hierarchy.
+- Meaningful spacing.
+- No unnecessary information overload.
+- Data-driven financial figures.
+- Excellent loading skeletons.
+- Accurate empty states.
+- Proper error handling.
+- Smooth, controlled micro-interactions.
+
+---
+
+## SCREEN 4 — TRANSACTIONS
+
+This screen must provide complete transaction management.
+
+### A. Transaction list
+
+Display transactions using an optimized FlatList.
+
+Each transaction should display:
+
+- Category.
+- Note, where available.
+- Date.
+- Type.
+- Amount.
+
+Use elegant visual differentiation for income and expenses.
+
+### B. Search
+
+Implement a real search field connected to the backend's supported search parameter.
+
+Support appropriate text search based on the actual backend implementation.
+
+### C. Filters
+
+Implement:
+
+- All transactions.
+- Income.
+- Expenses.
+- Category selection.
+
+Filters must affect actual results.
+
+### D. Sorting
+
+Provide the sorting options supported by the backend.
+
+Map sorting parameters to the real API contract rather than inventing query parameters.
+
+### E. Add transaction
+
+Open an elegant bottom-sheet TransactionModal.
+
+Fields:
+
+- Transaction type.
+- Amount.
+- Category.
+- Optional note.
+- Date.
+
+Requirements:
+
+- Controlled inputs.
+- Proper amount validation.
+- Appropriate category options.
+- Native date picker.
+- Clear income/expense selection.
+- Save and cancel actions.
+- Loading feedback.
+- Server-side error feedback.
+
+### F. Edit transaction
+
+Allow existing transactions to be edited.
+
+Use the correct transaction ID and the real PUT endpoint.
+
+### G. Delete transaction
+
+Use a premium ConfirmDialog.
+
+Never delete immediately without a clear confirmation.
+
+Use the real DELETE endpoint.
+
+### H. Interaction quality
+
+Implement:
+
+- Pull-to-refresh.
+- Smooth list scrolling.
+- Empty states.
+- Loading skeletons.
+- Clear filter states.
+- Search debounce where appropriate.
+- Keyboard-safe search.
+- Meaningful haptic feedback.
+
+Support swipe-to-edit or other gesture interactions only if they remain discoverable and accessible. Always provide an alternative accessible edit action.
+
+No fake transaction updates.
+
+---
+
+## SCREEN 5 — ANALYTICS
+
+Make this one of the most visually impressive screens.
+
+A finance analytics page should communicate information clearly, not just decorate the interface with colourful charts.
+
+Use actual user transactions.
+
+### A. Income vs expenses over time
+
+Display an understandable visual comparison.
+
+Use appropriate date aggregation based on the available transaction history.
+
+### B. Category-wise expense breakdown
+
+Display:
+
+- Expense by category.
+- Percentage distribution.
+- Category labels.
+- Formatted amounts.
+
+Use a polished donut chart or another suitable chart.
+
+Provide clear legends and accessible descriptions.
+
+### C. Monthly budget vs actual spending
+
+Show the current month's:
+
+- Budget limit.
+- Actual expenses.
+- Remaining budget.
+
+The existing API exposes the current monthly budget, not necessarily historical budget records.
+
+Therefore:
+
+- Do not fabricate historical budgets.
+- Do not pretend that unavailable historical budget information exists.
+- Use the current budget for the budget-versus-actual visualization.
+- Historical expense trends may be derived from real transactions.
+
+### D. Analytics states
+
+Support:
+
+- No transaction history.
+- Only income records.
+- Only expense records.
+- Insufficient data.
+- Loading.
+- Failed API requests.
+
+Never display hardcoded chart values in the real application.
+
+### Analytics visual direction
+
+Use:
+
+- Clean axes.
+- Restrained chart colors.
+- Proper labels.
+- Beautiful legends.
+- Clear tooltips.
+- Subtle animation.
+- Consistent surfaces.
+- Readable financial values.
+
+Do not clutter charts with excessive grid lines or legends.
+
+---
+
+## SCREEN 6 — SETTINGS
+
+Keep settings focused and easy to understand.
+
+### Profile settings
+
+Allow the user to update:
+
+- Name.
+- Preferred currency.
+- Initial balance.
+
+Integrate with the real `/api/auth/profile` endpoint.
+
+### Monthly budget
+
+Allow the user to:
+
+- View the current monthly budget.
+- Set a new limit.
+- Update the existing limit.
+
+Use the real budget upsert endpoint.
+
+The operation must update the existing month's budget rather than create accidental duplicates.
+
+### Fingerprint Login
+
+The biometric switch is the only new product feature.
+
+Implement the complete flow described in Section 9.
+
+### Logout
+
+Implement genuine logout:
+
+- Clear session state.
+- Remove stored credentials.
+- Reset biometric login state and stored biometric credentials.
+- Return to the authentication experience.
+
+Use an appropriate confirmation before logout if the UI design requires one.
+
+Do not turn Settings into a large collection of unrelated options.
+
+---
+
+# 8. BOTTOM NAVIGATION AND APP NAVIGATION
+
+Implement native mobile navigation using React Navigation.
+
+Use a refined bottom tab bar with:
+
+- Dashboard.
+- Transactions.
+- Analytics.
+- Settings.
+
+Design the navigation to feel premium and native.
+
+Requirements:
+
+- Clear active state.
+- Consistent icon treatment.
+- Appropriate labels.
+- Comfortable touch targets.
+- Safe-area handling.
+- Smooth screen transitions.
+- No unnecessary animation.
+- Correct Android back-button behavior.
+- Correct stack navigation for authentication and modal flows.
+
+Use native stack navigation for:
+
+- Landing.
+- Authentication.
+- Main application.
+- Biometric lock screen.
+- Transaction modal or appropriate modal presentation.
+
+Avoid creating additional user-facing product screens.
+
+---
+
+# 9. THE ONLY NEW FEATURE — FINGERPRINT / BIOMETRIC LOGIN
+
+This feature must be implemented securely and robustly.
+
+Normal email-and-password authentication must continue working exactly as before.
+
+Biometric login is an optional additional authentication method, not a replacement.
+
+## 9.1 Settings switch
+
+Add a setting:
+
+**Fingerprint Login**
+
+Helper text should explain that it allows the user to access their account using supported device biometrics.
+
+When the user enables it:
+
+1. Check biometric hardware availability using `hasHardwareAsync()`.
+2. Check enrollment using `isEnrolledAsync()`.
+3. Check available authentication types when appropriate.
+4. If the device does not support the required capability or no biometric is enrolled, show a clear message.
+5. Keep the switch disabled.
+6. If biometrics are available, request a confirmation authentication.
+7. Store the existing authenticated JWT in `expo-secure-store` using authentication-required protection.
+8. Persist the enabled state.
+9. Clear any ordinary auto-login token that would bypass the biometric lock.
+
+Never store the plain password.
+
+Support the operating system's available secure biometric method, including fingerprint or another supported biometric method where applicable.
+
+## 9.2 Secure token storage
+
+Use a clearly separated storage strategy:
+
+- Ordinary authenticated-session token when biometric login is disabled.
+- Biometric-protected token when biometric login is enabled.
+- A non-secret persistent preference for the biometric setting.
+
+Use SecureStore for sensitive JWT credentials.
+
+When using `requireAuthentication: true`, follow Expo SecureStore's platform-specific behavior.
+
+Do not create a flow that unintentionally triggers two consecutive biometric prompts.
+
+In particular, account for the fact that reading an authentication-protected SecureStore value can itself trigger the operating system's authentication prompt.
+
+Do not manually authenticate and then read the protected token in a way that produces duplicate prompts.
+
+Never fall back silently to an unprotected token.
+
+## 9.3 Application startup
+
+When the application launches:
+
+If biometric login is disabled:
+
+- Restore the ordinary session token if available.
+- Validate the token using `/api/auth/me`.
+- Show the Dashboard when valid.
+- Show Authentication when invalid.
+
+If biometric login is enabled:
+
+1. Display the branded lock screen.
+2. Automatically request biometric authentication by accessing the protected token through the supported SecureStore mechanism.
+3. On successful authentication, retrieve the JWT.
+4. Validate the JWT using `/api/auth/me`.
+5. Navigate to the Dashboard after successful validation.
+
+Do not expose financial data before authentication succeeds.
+
+## 9.4 Lock screen design
+
+Create a premium lock screen containing:
+
+- VeloFinance branding.
+- A refined fingerprint icon.
+- Short authentication instruction.
+- A clear retry action.
+- A Use Password Instead action.
+
+Avoid showing sensitive financial information on the lock screen.
+
+## 9.5 Failure handling
+
+Handle:
+
+- User cancellation.
+- Authentication failure.
+- Biometric lockout.
+- No biometric hardware.
+- No enrolled biometrics.
+- Device biometric enrollment changes.
+- SecureStore authentication errors.
+- Invalid tokens.
+- Expired tokens.
+- Network failures.
+
+Important distinction:
+
+An expired or invalid token returning HTTP 401 should clear the protected token and disable biometric login before returning to password authentication.
+
+A temporary network error should not automatically destroy valid stored credentials. Offer retry and an explicit password-login alternative.
+
+Do not confuse a network error with an authentication failure.
+
+## 9.6 Turning biometric login off
+
+When the setting is disabled:
+
+- Preserve the active authenticated session.
+- Remove the biometric-protected token.
+- Store the active JWT in ordinary SecureStore storage if persistent login is part of the existing implementation.
+- Update the saved preference.
+- Do not require a new account or change any backend data.
+
+## 9.7 Logout
+
+Logout must:
+
+- Clear the active token.
+- Clear the ordinary stored token.
+- Delete the biometric-protected token.
+- Disable biometric login.
+- Clear authenticated user data from memory.
+- Return to authentication.
+
+Use the appropriate Expo SecureStore deletion and error-handling behavior.
+
+No biometric login flow may store or recover a plaintext password.
+
+---
+
+# 10. BACKEND INTEGRATION — REUSE EXISTING API EXACTLY
+
+The backend must remain unchanged.
+
+Use a centralized Axios client.
+
+## API base URL
+
+Read from:
+
+`EXPO_PUBLIC_API_URL`
+
+Development default:
+
+`http://localhost:5000/api`
+
+Example:
+
+```env
+EXPO_PUBLIC_API_URL=http://localhost:5000/api
+```
+
+Document platform-specific connection requirements:
+
+- iOS simulator: localhost may work when the API is on the development machine.
+- Android emulator: use `10.0.2.2` to reach the host machine.
+- Physical device: use the computer's reachable LAN IP.
+- Production: use the deployed HTTPS backend URL.
+
+Do not assume localhost works on a physical device.
+
+Prevent duplicate `/api` path segments when constructing requests.
+
+## Authentication API
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| POST | `/api/auth/register` | Register account |
+| POST | `/api/auth/login` | Authenticate |
+| GET | `/api/auth/me` | Retrieve current user |
+| PUT | `/api/auth/profile` | Update profile |
+
+Protected requests must attach:
+
+`Authorization: Bearer <JWT>`
+
+## Transaction API
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | `/api/transactions` | Retrieve and filter transactions |
+| POST | `/api/transactions` | Create transaction |
+| PUT | `/api/transactions/:id` | Update transaction |
+| DELETE | `/api/transactions/:id` | Delete transaction |
+
+Support the actual query parameters implemented by the backend.
+
+## Budget API
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | `/api/budgets/current` | Retrieve current monthly budget |
+| POST | `/api/budgets` | Create or update monthly budget |
+
+Do not invent additional endpoints.
+
+## API engineering requirements
+
+- Centralized request interception.
+- Correct authorization headers.
+- Appropriate timeouts.
+- Safe response parsing.
+- Consistent error handling.
+- 401 session handling.
+- Network failure handling.
+- Avoid duplicate requests.
+- Avoid race conditions.
+- Avoid unnecessary API calls.
+- Proper loading states.
+- Refresh authenticated data after relevant mutations.
+
+Every API operation must be connected to the real backend.
+
+No production mock responses.
+
+No hardcoded user transactions.
+
+No fake financial analytics.
+
+---
+
+# 11. DATA MODELS — PRESERVE EXACTLY
+
+Do not change the backend models.
+
+## User
+
+```text
+name: String
+email: String
+password: String (bcrypt-hashed on backend)
+currency: String
+initialBalance: Number
+```
+
+Supported currencies:
+
+- INR.
+- USD.
+- EUR.
+- GBP.
+- JPY.
+
+## Transaction
+
+```text
+user: ObjectId
+type: "income" | "expense"
+amount: Number
+category: String
+note: String (optional)
+date: Date
+```
+
+## Budget
+
+```text
+user: ObjectId
+limit: Number
+month: Number (0-11)
+year: Number
+```
+
+Use strictly typed TypeScript interfaces matching the actual API response shapes.
+
+Do not expose the MongoDB user identifier in ways that enable client-side authorization bypass.
+
+The backend remains responsible for ownership and data isolation.
+
+---
+
+# 12. FINANCIAL CALCULATIONS AND DATA CORRECTNESS
+
+Financial accuracy is essential.
+
+Implement calculation utilities independently and unit-test them.
+
+### Available balance
+
+`initialBalance + total income - total expenses`
+
+### Monthly expenses
+
+Sum of actual expense transactions whose dates belong to the selected calendar month.
+
+### Monthly income
+
+Sum of actual income transactions belonging to the selected calendar month.
+
+### Remaining budget
+
+`monthly budget limit - current month expenses`
+
+### Budget utilization
+
+`(current month expenses / monthly budget limit) × 100`
+
+Handle:
+
+- Zero budget.
+- Negative remaining budget.
+- No transactions.
+- Empty categories.
+- Invalid numeric inputs.
+- Decimal precision.
+- Date boundaries.
+- Timezone differences.
+- Large transaction amounts.
+- Zero-value display formatting.
+
+Never use raw string concatenation for financial values.
+
+Use appropriate numeric validation and currency formatting.
+
+### Currency correctness
+
+Use `Intl.NumberFormat` with a fallback.
+
+Changing the preferred currency changes the display preference only.
+
+**Do not perform currency conversion.**
+
+The existing data model does not record a separate currency for each transaction or provide exchange-rate functionality.
+
+Do not imply that an INR transaction has been converted into USD or EUR simply because the user changes the preferred display currency.
+
+Respect actual locale conventions, decimal digits, and currency placement.
+
+---
+
+# 13. PREMIUM COMPONENT SYSTEM
+
+Create reusable components that maintain consistent visual quality.
+
+Expected reusable components:
+
+```text
+src/components/
+    Header/
+    StatCard/
+    TransactionModal/
+    ConfirmDialog/
+    Button/
+    Input/
+    Card/
+    EmptyState/
+    LoadingSkeleton/
+    CurrencyAmount/
+    BudgetProgress/
+    TransactionItem/
+    ChartContainer/
+```
+
+You may organize these into a better structure if justified.
+
+### Component standards
+
+Every component must:
+
+- Have a clear responsibility.
+- Use centralized design tokens.
+- Support appropriate loading or disabled states.
+- Follow accessible interaction patterns.
+- Handle content of different lengths.
+- Avoid unnecessary re-renders.
+- Support smaller screens.
+- Be reusable without becoming over-engineered.
+
+Create a consistent visual language rather than individually styling every screen.
+
+---
+
+# 14. PREMIUM MICRO-INTERACTIONS AND MOTION
+
+Use Reanimated to make the application feel refined and responsive.
+
+Implement appropriate interactions such as:
+
+- Balance entrance animation.
+- Subtle count-up effect for updated financial figures.
+- Smooth bottom-sheet presentation.
+- Button press feedback.
+- Animated budget progress.
+- Elegant screen transitions.
+- Chart entry animations.
+- Refined navigation feedback.
+- Subtle tab transitions.
+- Haptic feedback for important actions.
+
+Use spring animations carefully.
+
+Avoid:
+
+- Excessive bouncing.
+- Constant movement.
+- Long animations.
+- Animation blocking interactions.
+- Heavy blur effects.
+- Unnecessary animated backgrounds.
+- Unoptimized layout animations.
+
+Respect system reduced-motion preferences where practical.
+
+Every animation must have a purpose.
+
+The application should feel smooth at 60 FPS on typical supported devices.
+
+---
+
+# 15. EMPTY, LOADING AND ERROR STATES
+
+A production-quality application must not look unfinished when there is no data.
+
+Every screen must have proper states.
+
+### Loading
+
+Use visually consistent skeletons for:
+
+- Dashboard metrics.
+- Transactions.
+- Recent transactions.
+- Analytics.
+- Profile information.
+- Budget information.
+
+### Empty
+
+Create carefully designed empty states for:
+
+- No transactions.
+- No search results.
+- No expense history.
+- No income history.
+- No analytics data.
+- No current budget.
+
+### Error
+
+Handle:
+
+- Backend unavailable.
+- Authentication failure.
+- Invalid data.
+- Validation errors.
+- Transaction save failure.
+- Transaction update failure.
+- Transaction deletion failure.
+- Profile update failure.
+- Budget update failure.
+- Network timeout.
+
+Use readable error messages and retry actions.
+
+Never display raw stack traces or technical error messages to the user.
+
+Never show success before the backend confirms the operation.
+
+---
+
+# 16. MOBILE RESPONSIVENESS AND ACCESSIBILITY
+
+Test on a realistic range of screen sizes.
+
+Include:
+
+- Small Android devices.
+- Standard Android devices.
+- Large Android devices.
+- iPhone-sized devices.
+- Tablet-sized layouts where supported.
+
+### Requirements
+
+- Safe areas handled correctly.
+- No overlapping content.
+- No clipped buttons.
+- Proper keyboard avoidance.
+- Correct input focus behavior.
+- Scrollable forms.
+- Comfortable touch targets of at least 44 points where practical.
+- Accessible labels.
+- Screen-reader-friendly controls.
+- Adequate color contrast.
+- Keyboard interaction where applicable.
+- Correct system status-bar styling.
+
+Do not simply scale desktop-style layouts to fit mobile.
+
+This must be designed as a native-first application.
+
+---
+
+# 17. PERFORMANCE AND ENGINEERING STANDARDS
+
+The app must remain fast and reliable.
+
+### React Native performance
+
+- Use FlatList for transaction lists.
+- Add appropriate list keys.
+- Avoid unnecessary component re-renders.
+- Memoize expensive derived data when justified.
+- Avoid expensive synchronous work during rendering.
+- Keep animations on the UI thread where supported.
+- Avoid excessive nested scrolling.
+- Avoid unnecessary blur rendering.
+- Optimize chart rendering.
+- Clean up event listeners and subscriptions.
+
+### Security
+
+- No secrets inside the application bundle.
+- No hardcoded production JWT.
+- No plaintext password persistence.
+- Secure JWT storage.
+- Correct logout.
+- No sensitive financial information in logs.
+- Avoid accidentally logging API authorization headers.
+- Ensure error messages do not expose internal details.
+- Keep server-side authorization as the source of truth.
+
+### Code quality
+
+- TypeScript strict mode.
+- No unnecessary `any`.
+- Strongly typed API contracts.
+- Separation of API, UI, business logic and data models.
+- Reusable validation utilities.
+- Proper component boundaries.
+- No unused dependencies.
+- No dead code.
+- No unresolved warnings.
+- No development-only mock data in production paths.
+
+---
+
+# 18. REQUIRED PROJECT STRUCTURE
+
+Create the following structure inside the existing repository:
+
+```text
+khataBook/
+│
+├── backend/                  # Existing backend, unchanged
+│
+├── frontend/                 # Existing web app, unchanged
+│
+└── mobile/
+    ├── App.tsx
+    ├── app.json
+    ├── package.json
+    ├── tsconfig.json
+    ├── babel.config.js
+    ├── .env.example
+    ├── README.md
+    │
+    └── src/
+        ├── api/
+        │   ├── client.ts
+        │   ├── auth.ts
+        │   ├── transactions.ts
+        │   └── budgets.ts
+        │
+        ├── components/
+        │   ├── Button.tsx
+        │   ├── Input.tsx
+        │   ├── Card.tsx
+        │   ├── Header.tsx
+        │   ├── StatCard.tsx
+        │   ├── TransactionItem.tsx
+        │   ├── TransactionModal.tsx
+        │   ├── ConfirmDialog.tsx
+        │   ├── BudgetProgress.tsx
+        │   ├── CurrencyAmount.tsx
+        │   ├── LoadingSkeleton.tsx
+        │   └── EmptyState.tsx
+        │
+        ├── context/
+        │   └── AuthContext.tsx
+        │
+        ├── navigation/
+        │   ├── RootNavigator.tsx
+        │   ├── AuthNavigator.tsx
+        │   └── MainTabNavigator.tsx
+        │
+        ├── screens/
+        │   ├── LandingScreen.tsx
+        │   ├── AuthScreen.tsx
+        │   ├── DashboardScreen.tsx
+        │   ├── TransactionsScreen.tsx
+        │   ├── AnalyticsScreen.tsx
+        │   ├── SettingsScreen.tsx
+        │   └── LockScreen.tsx
+        │
+        ├── theme/
+        │   ├── colors.ts
+        │   ├── spacing.ts
+        │   ├── typography.ts
+        │   ├── radius.ts
+        │   ├── shadows.ts
+        │   └── index.ts
+        │
+        ├── utils/
+        │   ├── currency.ts
+        │   ├── date.ts
+        │   ├── calculations.ts
+        │   ├── validators.ts
+        │   └── biometrics.ts
+        │
+        ├── types/
+        │   ├── auth.ts
+        │   ├── transaction.ts
+        │   ├── budget.ts
+        │   └── navigation.ts
+        │
+        └── hooks/
+            └── appropriate reusable hooks
+```
+
+Adjust the structure where an architectural improvement is justified, but keep the project understandable and maintainable.
+
+---
+
+# 19. TESTING — VERIFY THE COMPLETE APPLICATION
+
+Do not stop once the application starts.
+
+Test the complete user journey.
+
+### Authentication tests
+
+- Register a new user.
+- Login with valid credentials.
+- Reject incorrect credentials.
+- Restore an existing session.
+- Fetch authenticated user information.
+- Update the profile.
+- Logout successfully.
+
+### Transaction tests
+
+- Create income.
+- Create expense.
+- View transactions.
+- Search transactions.
+- Filter by type.
+- Filter by category.
+- Sort transactions.
+- Edit transaction.
+- Delete transaction.
+- Confirm deletion.
+- Refresh the list.
+
+### Budget tests
+
+- Set a budget.
+- Update a budget.
+- Retrieve current budget.
+- Validate the spending calculation.
+- Handle exceeded budget.
+- Handle zero and invalid amounts.
+
+### Analytics tests
+
+- Correct income aggregation.
+- Correct expense aggregation.
+- Correct category totals.
+- Correct monthly filtering.
+- Empty-state behavior.
+- Budget versus actual calculation.
+
+### Biometric tests
+
+- Device without biometric hardware.
+- Device without enrolled biometrics.
+- Successful enrollment.
+- Successful biometric authentication.
+- Authentication cancellation.
+- Authentication failure.
+- Biometric lockout.
+- Device biometric enrollment change.
+- Expired JWT.
+- Invalid JWT.
+- Network unavailable.
+- Password fallback.
+- Disable biometric login.
+- Logout with biometric login enabled.
+
+### Mobile UI testing
+
+- Test all screens.
+- Test navigation.
+- Test keyboard behavior.
+- Test bottom sheets.
+- Test confirmation dialogs.
+- Test scrolling.
+- Test responsive layouts.
+- Test touch interactions.
+
+Use unit tests and appropriate React Native testing tools.
+
+Use a real device or suitable emulator for biometric behavior. A successful JavaScript build alone does not verify biometric hardware integration.
+
+---
+
+# 20. BUILD AND VALIDATE THE PROJECT
+
+After implementation, run the available validation commands.
+
+At minimum:
+
+```bash
+npx tsc --noEmit
+npx expo-doctor
+```
+
+Then verify the Expo bundle/export:
+
+```bash
+npx expo export
+```
+
+Run the application using:
+
+```bash
+npx expo start
+```
+
+Use an appropriate development build when required by native biometric functionality.
+
+Fix all blocking errors and important warnings.
+
+Do not hide failed checks.
+
+If an environment limitation prevents a command from running, document it honestly.
+
+The application must not be declared build-ready merely because the development server opens.
+
+---
+
+# 21. README AND CONFIGURATION
+
+Create a complete `mobile/README.md`.
+
+It must cover:
+
+### Prerequisites
+
+- Node.js.
+- Compatible Expo SDK.
+- Android Studio / emulator, where appropriate.
+- Xcode / iOS simulator for macOS development.
+
+### Installation
+
+```bash
+cd mobile
+npm install
+```
+
+Use the appropriate dependency installation process for the selected Expo SDK.
+
+### Environment configuration
+
+Create:
+
+```env
+EXPO_PUBLIC_API_URL=http://localhost:5000/api
+```
+
+Clearly explain the difference between:
+
+- Localhost.
+- Android emulator.
+- Physical Android device.
+- iOS simulator.
+- Production backend.
+
+Never include real credentials or secrets in the committed environment example.
+
+### Running
+
+```bash
+npx expo start
+```
+
+Document:
+
+- Android emulator execution.
+- iOS simulator execution.
+- Physical device execution.
+- Expo Go limitations.
+- Development build setup.
+- Biometric testing requirements.
+
+Clearly explain that actual biometric testing requires a device or an emulator configured with enrolled biometrics, and an appropriate development build where required.
+
+---
+
+# 22. FINAL DELIVERABLES
+
+The task is complete only when the following are delivered:
+
+1. Complete mobile application source code.
+2. All required screens.
+3. Fully implemented navigation.
+4. Centralized premium design system.
+5. Working API integration.
+6. Correct financial calculations.
+7. Real CRUD functionality.
+8. Real monthly budgeting.
+9. Data-driven analytics.
+10. Secure JWT storage.
+11. Complete fingerprint/biometric login.
+12. Loading, empty and error states.
+13. Responsive mobile layouts.
+14. Accessibility improvements.
+15. Unit tests for important utilities and logic.
+16. Complete README.
+17. Successful TypeScript validation.
+18. Successful Expo project checks where supported.
+19. Successful production bundle/export where supported.
+20. Clear final implementation report.
+
+The report must separate:
+
+- Completed and verified.
+- Implemented but requiring a real device for final verification.
+- Awaiting external configuration.
+- Blocked.
+- Requires owner action.
+
+Do not claim biometric functionality is verified on physical hardware if it was only tested in a simulator.
+
+Do not claim the application is deployment-ready if important configuration is still missing.
+
+---
+
+# 23. EXECUTION WORKFLOW — WORK AUTONOMOUSLY
+
+Follow this exact order.
+
+### PHASE A — Repository investigation
+
+Understand the backend, existing frontend, actual API contracts, and data structures.
+
+### PHASE B — Mobile architecture
+
+Set up the Expo application and establish a clean, maintainable architecture.
+
+### PHASE C — Design system
+
+Create the complete visual identity, tokens, shared components, and navigation foundation before implementing individual screens.
+
+### PHASE D — Authentication
+
+Implement login, registration, secure token storage, session restoration, and the biometric flow.
+
+### PHASE E — Core functionality
+
+Implement Dashboard, Transactions, Settings, and monthly budgeting using the existing API.
+
+### PHASE F — Analytics
+
+Implement accurate, data-driven visualizations from real transactions.
+
+### PHASE G — Visual refinement
+
+Polish typography, spacing, components, transitions, empty states, loading states, charts, and navigation.
+
+### PHASE H — Validation
+
+Run checks, test the complete journey, fix issues, and verify the Expo build.
+
+### PHASE I — Documentation
+
+Complete the README and final implementation report.
+
+Do not stop after creating folders or writing an implementation plan.
+
+Actually create the complete application and connect its features to the working backend.
+
+Do not ask me to approve each screen or design decision.
+
+Use professional judgment.
+
+If something is ambiguous, make the most sensible decision that respects the existing application's behavior and document it.
+
+Do not invent unavailable backend capabilities or pretend that external services have been configured.
+
+---
+
+# 24. FINAL DESIGN QUALITY BAR
+
+This is the standard I expect.
+
+**VISUAL QUALITY**
+
+The app should look like a real, premium fintech product, not a college-level CRUD application.
+
+**DASHBOARD**
+
+The balance, income, spending, and monthly budget should be immediately understandable and beautifully presented.
+
+**ANALYTICS**
+
+Charts must be visually impressive, genuinely informative, and based on actual financial records.
+
+**TRANSACTIONS**
+
+Adding, editing, searching, filtering, and deleting transactions must feel effortless.
+
+**MOTION**
+
+Interactions must be smooth, subtle, deliberate, and responsive.
+
+**SECURITY**
+
+Authentication and financial data must be handled correctly.
+
+**ENGINEERING**
+
+The codebase must be strongly typed, organized, maintainable, and testable.
+
+**RELIABILITY**
+
+Every feature must handle loading, success, failure, and empty states appropriately.
+
+**NATIVE EXPERIENCE**
+
+The application must feel designed for mobile, not like a website squeezed into a phone.
+
+---
+
+# FINAL INSTRUCTION
+
+I want the best possible mobile version of VeloFinance.
+
+Do not merely recreate the web application's screens.
+
+Translate its entire product experience into a beautiful, cohesive, native-first mobile application.
+
+Maintain the existing business logic, data models, API, and feature scope.
+
+Add exactly one new product capability: secure fingerprint/device biometric login.
+
+Put the maximum effort into visual quality, interaction design, financial accuracy, security, performance, and production engineering.
+
+**Make VeloFinance look like a professionally funded fintech product and make its implementation meet the standards of a serious production application.**
+
+Do not settle for an average result. Deliver the complete implementation, not just a prototype or a design preview.

@@ -1,0 +1,83 @@
+<resources>
+    <string name="app_name">VeloFinance</string>
+
+    <!-- Navigation -->
+    <string name="nav_dashboard">Dashboard</string>
+    <string name="nav_transactions">Transactions</string>
+    <string name="nav_analytics">Analytics</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Landing -->
+    <string name="landing_tagline">Your money. Your clarity. Your control.</string>
+    <string name="landing_subtitle">Track everyday cash flow, set monthly spending limits, and understand every rupee at a glance.</string>
+    <string name="action_get_started">Get Started</string>
+    <string name="action_login">Sign In</string>
+
+    <!-- Auth -->
+    <string name="auth_tab_login">Sign In</string>
+    <string name="auth_tab_register">Create Account</string>
+    <string name="auth_label_name">Full Name</string>
+    <string name="auth_label_email">Email Address</string>
+    <string name="auth_label_password">Password</string>
+    <string name="auth_label_initial_balance">Starting Balance (INR)</string>
+    <string name="auth_btn_login">Sign In to VeloFinance</string>
+    <string name="auth_btn_register">Create Account</string>
+
+    <!-- Lock Screen -->
+    <string name="lock_title">Welcome Back</string>
+    <string name="lock_subtitle">Authenticate with your fingerprint to unlock VeloFinance</string>
+    <string name="lock_btn_retry">Try Fingerprint Again</string>
+    <string name="lock_btn_password">Use Password Instead</string>
+
+    <!-- Dashboard -->
+    <string name="dashboard_available_balance">Available Balance</string>
+    <string name="dashboard_total_income">Total Income</string>
+    <string name="dashboard_total_expense">Total Expenses</string>
+    <string name="dashboard_monthly_budget">Monthly Budget</string>
+    <string name="dashboard_recent_transactions">Recent Transactions</string>
+    <string name="dashboard_view_all">See All</string>
+
+    <!-- Transactions -->
+    <string name="transactions_title">Transactions</string>
+    <string name="transactions_search_hint">Search notes or categories…</string>
+    <string name="transactions_add">Add Transaction</string>
+    <string name="transactions_edit">Edit Transaction</string>
+    <string name="transactions_delete_title">Delete Transaction</string>
+    <string name="transactions_delete_message">Are you sure you want to permanently remove this transaction? Your balance and analytics will update immediately.</string>
+
+    <!-- Analytics -->
+    <string name="analytics_title">Analytics</string>
+    <string name="analytics_income_vs_expense">Income vs Expenses</string>
+    <string name="analytics_category_breakdown">Expense Breakdown</string>
+    <string name="analytics_budget_vs_actual">Monthly Budget vs Actual</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_profile_section">Profile &amp; Starting Balance</string>
+    <string name="settings_appearance_section">Appearance</string>
+    <string name="settings_theme_label">Theme</string>
+    <string name="settings_theme_desc">Switch between Dark, Light, or follow your device system theme.</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="settings_budget_section">Monthly Spending Limit</string>
+    <string name="settings_security_section">Security</string>
+    <string name="settings_fingerprint_title">Fingerprint Login</string>
+    <string name="settings_fingerprint_desc">Unlock VeloFinance with your device fingerprint instead of re-entering your password.</string>
+    <string name="settings_logout">Log Out</string>
+    <string name="settings_logout_title">Log Out of VeloFinance?</string>
+    <string name="settings_logout_message">Your saved session and fingerprint login on this device will be cleared.</string>
+
+    <!-- Common -->
+    <string name="action_save">Save</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_retry">Retry</string>
+    <string name="cd_brand_logo">VeloFinance logo</string>
+    <string name="cd_back">Navigate back</string>
+    <string name="cd_toggle_password">Toggle password visibility</string>
+    <string name="cd_add_transaction">Add new transaction</string>
+    <string name="cd_edit_transaction">Edit transaction</string>
+    <string name="cd_delete_transaction">Delete transaction</string>
+    <string name="cd_fingerprint">Fingerprint authentication</string>
+</resources>
